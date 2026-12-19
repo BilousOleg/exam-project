@@ -1,4 +1,4 @@
-ARG VERSION=lts-alpine
+ARG VERSION=16.15.1-alpine3.16
 
 FROM node:$VERSION
 
