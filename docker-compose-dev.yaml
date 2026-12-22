@@ -1,10 +1,8 @@
-# version: '3'
 services:
 
   front-react:
     build:
       context: ./client
-
     environment:
       NODE_ENV: development
     depends_on:
@@ -18,35 +16,42 @@ services:
   server-dev:
     build:
       context: ./server
-
     environment:
       NODE_ENV: development
     ports:
       - "3000:3000"
     depends_on:
-      - db-dev
-      - mongo-dev
+      db-dev:
+        condition: service_healthy
+      mongo-dev:
+        condition: service_healthy
     volumes:
       - ./var/www/html/images:/var/www/html/images
       - ./server:/server
       - /server/node_modules
-
+    command: sh -c "npx sequelize-cli db:migrate && npx sequelize-cli db:seed:all && npm start"
 
   mongo-dev:
-    image: mongo:6.0.11
+    image: mongo:8.0.40-noble
     ports:
       - "12345:27017"
-
-
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
 
   db-dev:
-    image: postgres:15.5-bullseye
+    image: postgres:18.7-bookworm
     environment:
       - POSTGRES_PASSWORD=password
       - POSTGRES_USER=postgres
       - POSTGRES_DB=todo-dev
     ports:
       - "12346:5432"
-
-volumes:
-  server-dev:
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d todo-dev"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
