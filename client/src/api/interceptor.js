@@ -26,7 +26,7 @@ instance.interceptors.response.use(
   },
   err => {
     if (
-      err.response.status === 408 &&
+      err.response?.status === 408 &&
       history.location.pathname !== '/login' &&
       history.location.pathname !== '/registration' &&
       history.location.pathname !== '/'

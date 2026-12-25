@@ -1,6 +1,6 @@
 import React from 'react';
 import { connect } from 'react-redux';
-import { useNavigate } from 'react-router-dom';
+import { Navigate, useNavigate } from 'react-router-dom';
 import isEmpty from 'lodash/isEmpty';
 import { pay, clearPaymentStore } from '../../store/slices/paymentSlice';
 import PayForm from '../../components/PayForm/PayForm';
@@ -42,9 +42,11 @@ const Payment = props => {
   const { contests } = props.contestCreationStore;
   const { error } = props.payment;
   const { clearPaymentStore } = props;
+
   if (isEmpty(contests)) {
-    navigate('/startContest', { replace: true });
+    return <Navigate to='/startContest' replace />;
   }
+
   return (
     <div className={styles.mainContainer}>
       <div className={styles.paymentContainer}>

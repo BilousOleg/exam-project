@@ -1,6 +1,6 @@
 import React, { useRef } from 'react';
 import { connect } from 'react-redux';
-import { useNavigate } from 'react-router-dom';
+import { Navigate, useNavigate } from 'react-router-dom';
 import styles from './ContestCreationPage.module.sass';
 import { saveContestToStore } from '../../store/slices/contestCreationSlice';
 import NextButton from '../../components/NextButton/NextButton';
@@ -31,7 +31,9 @@ const ContestCreationPage = props => {
     }
   };
 
-  !props.bundleStore.bundle && navigate('/startContest', { replace: true });
+  if (!props.bundleStore.bundle) {
+    return <Navigate to='/startContest' replace />;
+  }
 
   return (
     <div>
