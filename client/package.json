@@ -4,8 +4,7 @@
   "private": true,
   "type": "module",
   "dependencies": {
-    "@reduxjs/toolkit": "^1.8.5",
-    "@vitejs/plugin-react": "^4.3.1",
+    "@reduxjs/toolkit": "^2.17.0",
     "axios": "^1.2.0",
     "browserslist-to-esbuild": "^2.1.1",
     "card-validator": "^8.1.1",
@@ -24,14 +23,13 @@
     "react-flickity-component": "^4.0.7",
     "react-input-mask": "^2.0.4",
     "react-rating": "^2.0.5",
-    "react-redux": "^8.0.5",
+    "react-redux": "^9.3.3",
     "react-router-dom": "^6.23.1",
     "react-spinners": "^0.13.6",
     "react-toastify": "^9.1.1",
-    "redux": "^4.2.0",
+    "redux": "^5.0.1",
     "socket.io-client": "^4.5.4",
-    "vite": "^5.3.1",
-    "yup": "^0.32.11"
+    "yup": "^1.7.1"
   },
   "scripts": {
     "start": "vite",
@@ -50,9 +48,11 @@
     "not op_mini all"
   ],
   "devDependencies": {
+    "@vitejs/plugin-react": "^6.4.0",
     "eslint": "^8.28.0",
     "eslint-config-airbnb": "^19.0.4",
     "prettier-standard": "^16.4.1",
-    "sass": "^1.56.1"
+    "sass": "^1.56.1",
+    "vite": "^8.4.6"
   }
 }
