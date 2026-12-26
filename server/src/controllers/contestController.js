@@ -9,9 +9,8 @@ const CONSTANTS = require('../constants');
 module.exports.dataForContest = async (req, res, next) => {
   const response = {};
   try {
-    const {
-      body: { characteristic1, characteristic2 },
-    } = req;
+    const { characteristic1, characteristic2 } = req.body ?? {};
+
     const types = [characteristic1, characteristic2, 'industry'].filter(
       Boolean
     );
@@ -23,15 +22,15 @@ module.exports.dataForContest = async (req, res, next) => {
         },
       },
     });
-    if (!characteristics) {
-      return next(new ServerError());
-    }
+
     characteristics.forEach(characteristic => {
       if (!response[characteristic.type]) {
         response[characteristic.type] = [];
       }
+
       response[characteristic.type].push(characteristic.describe);
     });
+
     res.send(response);
   } catch (err) {
     next(new ServerError('cannot get contest preferences'));

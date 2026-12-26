@@ -237,7 +237,7 @@ class CreatorDashboard extends React.Component {
                 className={styles.input}
               />
             </div>
-            {!isFetching && (
+            {!isFetching && this.props.dataForContest.data?.industry && (
               <div className={styles.inputContainer}>
                 <span>By industry</span>
                 {this.renderIndustryType()}
