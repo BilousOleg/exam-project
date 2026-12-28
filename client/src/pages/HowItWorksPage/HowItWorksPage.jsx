@@ -2,14 +2,14 @@ import styles from './HowItWorksPage.module.sass';
 
 function HowItWorksPage () {
   return (
-    <main>
+    <main className={styles.howItWorksPage}>
       <section className={styles.headerBlock}>
         <div className={styles.headerGroup}>
           <div className={styles.left}>
             <h4>World's #1 Naming Platform</h4>
-            <h1>How Does Squadhelp Work?</h1>
+            <h1>How Does Atom Work?</h1>
             <p>
-              Squadhelp helps you come up with a great name for your business by
+              Atom helps you come up with a great name for your business by
               combining the power of crowdsourcing with sophisticated technology
               and Agency-level validation services.
             </p>
@@ -18,7 +18,7 @@ function HowItWorksPage () {
             <div className={styles.videoBox}>
               <iframe
                 allow='accelerometer;gyroscope;autoplay;encrypted-media;picture-in-picture;'
-                allowfullscreen='true'
+                allowFullScreen={true}
                 data-categories='unclassified'
                 data-has-derived-categories='1'
                 data-termly-iframe-id='termly-iframe-0'
