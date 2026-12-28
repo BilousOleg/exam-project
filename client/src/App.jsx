@@ -10,6 +10,7 @@ import StartContestPage from './pages/StartContestPage/StartContestPage';
 import Dashboard from './pages/Dashboard/Dashboard';
 import NotFound from './components/NotFound/NotFound';
 import Home from './pages/Home/Home';
+import HowItWorksPage from './pages/HowItWorksPage/HowItWorksPage';
 import ContestPage from './pages/ContestPage/ContestPage';
 import UserProfile from './pages/UserProfile/UserProfile';
 import 'react-toastify/dist/ReactToastify.css';
@@ -39,6 +40,7 @@ class App extends Component {
         <Routes>
           <Route path='/' element={<Layout />}>
             <Route index element={<Home />} />
+            <Route path='/how-it-works' element={<HowItWorksPage />} />
 
             <Route element={<OnlyNotAuthorizedUserRoute />}>
               <Route path='/login' element={<LoginPage />} />
