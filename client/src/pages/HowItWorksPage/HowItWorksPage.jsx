@@ -1,3 +1,5 @@
+import OffersListItem from '../../components/OffersListItem/OffersListItem';
+import offers from './offers.json';
 import styles from './HowItWorksPage.module.sass';
 
 function HowItWorksPage () {
@@ -29,7 +31,23 @@ function HowItWorksPage () {
           </div>
         </div>
       </section>
-      <section className={styles.mainBlock}></section>
+      <section className={styles.offersBlock}>
+        <div className={styles.caption}>
+          <span>Our Services</span>
+          <h2>3 Ways To Use Atom</h2>
+          <p>Atom offers 3 ways to get you a perfect name for your business.</p>
+        </div>
+        <ul className={styles.offersList}>
+          {offers.map(o => (
+            <OffersListItem
+              imgSrc={o.imgSrc}
+              title={o.title}
+              body={o.body}
+              buttonText={o.buttonText}
+            />
+          ))}
+        </ul>
+      </section>
       <section></section>
     </main>
   );
