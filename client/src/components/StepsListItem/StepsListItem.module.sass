@@ -1,0 +1,40 @@
+.stepCard
+  height: 100%
+  box-shadow: rgba(0, 0, 0, 0.04) 0px 16px 32px
+  position: relative
+  padding: 25px
+  background: rgb(255, 255, 255)
+  border-radius: 24px
+  margin: 0 0 30px
+
+  &::before
+    position: absolute
+    top: 50%
+    left: 100%
+    z-index: 99
+    display: block
+    width: 28px
+    height: 14px
+    margin: -2px 0 0 -14px
+    background-repeat: no-repeat
+    background-image: url('/staticImages/arrow-right.svg')
+    content: ""
+
+  .stepTitle
+    display: inline-block
+    padding: 0px 15px
+    margin-bottom: 15px
+    line-height: 32px
+    box-sizing: border-box
+    font-size: 14px
+    font-weight: 700
+    background: rgb(73, 66, 243)
+    border-radius: 20px
+    color: rgb(255, 255, 255)
+
+  p
+    color: rgb(130, 130, 130)
+
+.lastStep
+  &::before
+    display: none

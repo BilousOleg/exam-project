@@ -1,12 +1,38 @@
 %mainBlock
   padding: 80px 12px
 
+%caption
+  margin-bottom: 40px
+  text-align: center
+
 .howItWorksPage
   font-family: "Product Sans", sans-serif
   line-height: 1.5
 
   *
     box-sizing: border-box
+
+  .container
+    width: 100%
+    margin: 0 auto
+
+    @media screen and (min-width: 576px)
+      max-width: 540px
+
+    @media screen and (min-width: 768px)
+      max-width: 720px
+
+    @media screen and (min-width: 992px)
+      max-width: 960px
+
+    @media screen and (min-width: 1200px)
+      max-width: 1140px
+
+    @media screen and (min-width: 1400px)
+      max-width: 1190px
+
+    @media screen and (min-width: 1560px)
+      max-width: 1480px
 
   .headerBlock
     padding: 60px 12px 30px
@@ -71,20 +97,20 @@
       @media screen and (max-width: 991px) 
         flex-wrap: wrap
         flex-direction: column-reverse
-    
-
   
   .offersBlock
-    background: linear-gradient(271.19deg, rgba(48, 125, 246, .05) 0%, rgba(20, 187, 191, .05) 100%), #FFFFFF
     @extend %mainBlock
+    background: linear-gradient(271.19deg, rgba(48, 125, 246, .05) 0%, rgba(20, 187, 191, .05) 100%), #ffffff
 
     .caption
+      @extend %caption
       display: flex
       flex-direction: column
       align-items: center
       gap: 10px
       max-width: 500px
-      margin: 0 auto 40px
+      margin-left: auto
+      margin-right: auto
 
       span
         
@@ -116,10 +142,40 @@
       li
         min-width: 0
 
-    @media (max-width: 900px)
-      .offersList
+      @media (max-width: 900px)
         grid-template-columns: repeat(2, minmax(0, 1fr))
 
-    @media (max-width: 600px)
-      .offersList
+      @media (max-width: 600px)
+        grid-template-columns: 1fr
+
+  .stepsBlock
+    @extend %mainBlock
+    background: linear-gradient(271.19deg, rgba(68, 51, 241, 0.04) 0%, rgba(98, 142, 255, 0.04) 100%), rgb(255, 255, 255)
+
+    .caption
+      @extend %caption
+
+      img
+        width: 70px
+        margin-bottom: 20px
+        vertical-align: middle
+
+      h3
+        display: inline-block
+        width: 100%
+        margin-bottom: 35px
+        font-size: 1.75rem
+        font-weight: 700
+        line-height: 1.3
+        color: rgb(25, 24, 74)
+    
+    .stepsList
+      display: grid
+      grid-template-columns: repeat(4, minmax(0, 1fr))
+      gap: 24px
+      
+      @media (max-width: 900px)
+        grid-template-columns: repeat(2, minmax(0, 1fr))
+
+      @media (max-width: 600px)
         grid-template-columns: 1fr
