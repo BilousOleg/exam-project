@@ -1,9 +1,10 @@
 import OffersListItem from '../../components/OffersListItem/OffersListItem';
+import StepsListItem from '../../components/StepsListItem/StepsListItem';
+import FAQContent from '../../components/FAQContent/FAQContent';
 import offers from './offers.json';
 import steps from './steps.json';
 import styles from './HowItWorksPage.module.sass';
 import CONSTANTS from '../../constants';
-import StepsListItem from '../../components/StepsListItem/StepsListItem';
 
 const { STATIC_IMAGES_PATH } = CONSTANTS;
 
@@ -82,94 +83,8 @@ function HowItWorksPage () {
         <div className={styles.caption}>
           <h3>Frequently Asked Questions</h3>
         </div>
-        <ul className={styles.faqsTabs}>
-          <li>
-            <a href='#launching-a-contest'>Launching A Contest</a>
-          </li>
-          <li>
-            <a href='#buying-from-marketplace'>Buying From Marketplace</a>
-          </li>
-          <li>
-            <a href=''>Managed Contests</a>
-          </li>
-          <li>
-            <a href=''>For Creatives</a>
-          </li>
-        </ul>
-        <h4 id='launching-a-contest'>Launching A Contest</h4>
-        <div className={styles.container}>
-          <ul>
-            <li>
-              <p className={styles.question}>
-                How long does it take to start receiving submissions?
-              </p>
-              <div className={styles.answer}>
-                <p>
-                  For Naming contests, you will start receiving your submissions
-                  within few minutes of launching your contest. Since our
-                  creatives are located across the globe, you can expect to
-                  receive submissions 24 X 7 throughout the duration of the
-                  brainstorming phase.
-                </p>
-              </div>
-            </li>
-            <li>
-              <p>How long do Naming Contests last?</p>
-            </li>
-            <li>
-              <p>Where are the creatives located?</p>
-            </li>
-            <li>
-              <p>What if I do not like any submissions?</p>
-              <div className={styles.answer}>
-                <p>
-                  While it is unusually rare that you will not like any names
-                  provided, we have a few options in case this problem occurs:
-                </p>
-                <ul>
-                  <li>
-                    If the contest ends and you have not yet found a name that
-                    you’d like to move forward with, we can provide
-                    complimentary extension of your contest as well as a
-                    complimentary consultation with one of our branding
-                    consultants (a $99 value).
-                  </li>
-                  <li>
-                    By exploring our premium domain marketplace you can apply
-                    the contest award towards the purchase of any name listed
-                    for sale.
-                  </li>
-                  <li>
-                    f you choose the Gold package or Platinum package and keep
-                    the contest as 'Not Guaranteed', you can request a partial
-                    refund if you choose not to move forward with any name from
-                    you project. (Please note that the refund is for the contest
-                    award). Here is a link to our <a href=''>Refund Policy</a>
-                  </li>
-                </ul>
-              </div>
-            </li>
-            <li>
-              <p>How much does it cost?</p>
-            </li>
-            <li>
-              <p>
-                I need both a Name and a Logo. Do you offer any discount for
-                multiple contests?
-              </p>
-            </li>
-            <li>
-              <p>What if I want to keep my business idea private?</p>
-            </li>
-            <li>
-              <p>Can you serve customers outside the US?</p>
-            </li>
-            <li>
-              <p>Can I see any examples?</p>
-            </li>
-          </ul>
-        </div>
-        <h4 id='buying-from-marketplace'>Buying From Marketplace</h4>
+
+        <FAQContent />
       </section>
     </main>
   );
