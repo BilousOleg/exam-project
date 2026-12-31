@@ -78,6 +78,11 @@ function HowItWorksPage () {
           </ol>
         </div>
       </section>
+      <section className={styles.faqBlock}>
+        <div className={styles.caption}>
+          <h3>Frequently Asked Questions</h3>
+        </div>
+      </section>
     </main>
   );
 }
