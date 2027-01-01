@@ -84,7 +84,11 @@ function HowItWorksPage () {
           <h3>Frequently Asked Questions</h3>
         </div>
 
-        <FAQContent />
+        <FAQContent
+          classes={{
+            container: styles.container,
+          }}
+        />
       </section>
     </main>
   );

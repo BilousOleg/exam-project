@@ -1,33 +1,163 @@
+$mainColor: #19184a
+$blueColor: #377dff
+$activeColor: #307df6
+
+%sectionHeading
+  font-size: 1.75rem
+  font-weight: 700
+  line-height: 1.3
+
 .faqsTabs
   display: flex
-  align-items: center
+  align-items: stretch
   flex-wrap: wrap
   max-width: 850px
   margin: 0 auto
   border-radius: 16px
-  background: linear-gradient(0deg, rgba(0, 0, 0, 0.04), rgba(0, 0, 0, 0.04)), #ffffff;
+  background: linear-gradient(0deg, rgba(0, 0, 0, 0.04), rgba(0, 0, 0, 0.04)), #ffffff
   color: rgb(52, 52, 52)
   overflow: hidden
 
   li
+    display: flex
     width: 25%
 
     .faqsTab
-      display: block
+      display: flex
+      align-items: center
+      justify-content: center
+      text-align: center
+      flex: 1
       width: 100%
       text-align: center
       border-radius: 16px
       font-size: 16px
       font-weight: 400
-      padding: 13px 0px
+      padding: 13px 0
       text-decoration: none
-      color: inherit  
+      color: inherit
       cursor: pointer
       transition: transform 0.2s ease
 
       &:active
         transform: scale(0.975)
-    
+
     .active
       background: linear-gradient(45deg, #ff6955 0, #e97543 100%)
       color: #fff
+
+.faqsSection
+  padding-top: 50px
+
+  h4
+    max-width: 830px
+    margin: 0 auto 30px
+    @extend %sectionHeading
+    color: $blueColor
+
+  .inner
+    max-width: 830px
+    margin: 0 auto
+
+    .faqItem
+      border: 1px solid #f3f5fe
+      border-radius: 16px
+      transition: border-color 0.3s ease, background 0.3s ease
+      margin: 0 0 16px
+
+      &:hover
+        border: 1px solid $activeColor
+
+        *
+          background-color: rgba(48, 125, 246, .1)
+
+      .question
+        font-size: 20px
+        font-weight: 700
+        color: $mainColor
+        padding: 24px 70px 24px 24px
+        position: relative
+        cursor: pointer
+        border-radius: 16px
+        transition: transform 0.3s ease, color 0.3s ease, background 0.3s ease
+
+        &:active
+          transform: scale(0.97)
+
+        &::before
+          width: 25px
+          height: 25px
+          content: ""
+          display: block
+          background-repeat: no-repeat
+          position: absolute
+          top: 50%
+          right: 30px
+          margin: -12px 0 0
+          background-image: url('/staticImages/icon-plus.svg')
+          background-position: center center
+          transition: transform 0.3s ease
+
+      .answer
+        padding: 0 24px
+        overflow: hidden
+        max-height: 0
+        opacity: 0
+        visibility: hidden
+        transition: max-height 0.4s ease, opacity 0.3s ease, padding 0.4s ease, visibility 0.3s ease
+
+        a
+          color: #ffffff
+
+        ul
+          list-style-type: disc
+          padding-left: 16px
+
+          li
+            color: #525177
+
+      &.open
+        background-color: $activeColor
+        border: none
+
+        *
+          color: #ffffff
+
+        .question
+          &::before
+            background-image: url('/staticImages/icon-close.svg')
+
+        .answer
+          max-height: 1000px
+          padding: 20px 24px 30px
+          opacity: 1
+          visibility: visible
+
+@media (max-width: 767px)
+  .faqsTabs
+    li
+      .faqsTab
+        font-size: 14px
+
+  .faqsSection
+    h4
+      font-size: 26px
+
+    .inner
+      .faqItem
+        .question
+          font-size: 17px
+
+@media (max-width: 480px)
+  .faqsTabs
+    li
+      width: 50%
+
+  .faqsSection
+    h4
+      font-size: 23px
+
+    .inner
+      .faqItem
+        .question
+          font-size: 16px

@@ -4,7 +4,7 @@ import FAQItem from './FAQItem';
 import faqSections from './faqData';
 import styles from './FAQContent.module.sass';
 
-function FAQContent () {
+function FAQContent ({ classes }) {
   const [activeTab, setActiveTab] = useState(null);
 
   return (
@@ -26,17 +26,19 @@ function FAQContent () {
       </ul>
 
       {faqSections.map(section => (
-        <section key={section.id}>
+        <section className={styles.faqsSection} key={section.id}>
           <h4 id={section.id}>{section.title}</h4>
 
-          <div className={styles.container}>
-            <ul>
-              {section.questions.map((item, index) => (
-                <FAQItem key={index} question={item.question}>
-                  {item.answer}
-                </FAQItem>
-              ))}
-            </ul>
+          <div className={classes.container}>
+            <div className={styles.inner}>
+              <ul>
+                {section.questions.map((item, index) => (
+                  <FAQItem key={index} question={item.question}>
+                    {item.answer}
+                  </FAQItem>
+                ))}
+              </ul>
+            </div>
           </div>
         </section>
       ))}

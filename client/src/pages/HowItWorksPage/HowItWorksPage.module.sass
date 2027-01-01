@@ -5,6 +5,24 @@
   margin-bottom: 40px
   text-align: center
 
+%smallLabel
+  padding: 0.4375rem 0.9375rem
+  font-size: 0.6875rem
+  letter-spacing: 0.6px
+  line-height: 21px
+  border-radius: 20px
+  color: #377dff
+  background: rgba(55, 125, 255, 0.1)
+
+%sectionHeading
+  font-size: 1.75rem
+  font-weight: 700
+  line-height: 1.3
+  color: #19184a
+
+$mainColor: #19184a
+$blueColor: #377dff
+
 .howItWorksPage
   font-family: "Product Sans", sans-serif
   line-height: 1.5
@@ -37,6 +55,9 @@
   .headerBlock
     padding: 60px 12px 30px
 
+    @media screen and (max-width: 991px) 
+      padding: 10px 12px 20px 0px
+
     .headerGroup
       display: flex
       justify-content: space-between
@@ -47,27 +68,31 @@
       .left
         max-width: 490px
 
+        @media screen and (max-width: 991px)
+          text-align: center
+
         h4
           display: inline-block
           margin-bottom: 0.5rem
-          padding: 0.4375rem 0.9375rem
+          @extend %smallLabel
           font-size: 12px
-          letter-spacing: 0.6px
-          line-height: 21px
-          border-radius: 20px
-          color: #377dff
-          background: rgba(55, 125, 255, 0.1)
+
+          @media only screen and (max-width: 767px) 
+            margin-top: 30px
 
         h1
           margin-bottom: 10px
           font-size: 40px
           font-weight: 700
           line-height: 1.3
-          color: #19184A
+          color: $mainColor
 
         p
           margin-bottom: 40px
           color: rgba(25, 24, 74, 0.5)
+
+          @media screen and (max-width: 991px) 
+            margin: 0 0 20px 0
 
       .right
         width: 50%
@@ -89,15 +114,15 @@
             right: 0
             height: 100%
             width: 100%
-      
-        @media screen and (max-width: 991px) 
-          width: 100%
-          padding: 0 0 0 0
 
-      @media screen and (max-width: 991px) 
+        @media screen and (max-width: 991px)
+          width: 100%
+          padding: 0
+
+      @media screen and (max-width: 991px)
         flex-wrap: wrap
         flex-direction: column-reverse
-  
+
   .offersBlock
     @extend %mainBlock
     background: linear-gradient(271.19deg, rgba(48, 125, 246, .05) 0%, rgba(20, 187, 191, .05) 100%), #ffffff
@@ -113,25 +138,18 @@
       margin-right: auto
 
       span
-        
         display: inline-block
         margin-bottom: 5px
-        padding: 0.4375rem 0.9375rem
-        font-size: 0.6875rem
-        letter-spacing: 0.6px
-        line-height: 21px
-        border-radius: 20px
-        color: #377dff
-        background: rgba(55, 125, 255, 0.1)
+        @extend %smallLabel
 
       h2
         font-size: 32px
         font-weight: 700
-        color: #19184A
+        color: $mainColor
 
       p
-        color: #19184A
-    
+        color: $mainColor
+
     .offersList
       display: grid
       grid-template-columns: repeat(3, minmax(0, 1fr))
@@ -164,29 +182,62 @@
         display: inline-block
         width: 100%
         margin-bottom: 35px
-        font-size: 1.75rem
-        font-weight: 700
-        line-height: 1.3
-        color: rgb(25, 24, 74)
-    
-    .stepsList
-      display: grid
-      grid-template-columns: repeat(4, minmax(0, 1fr))
-      gap: 24px
-      
-      @media (max-width: 900px)
-        grid-template-columns: repeat(2, minmax(0, 1fr))
+        @extend %sectionHeading
 
-      @media (max-width: 600px)
-        grid-template-columns: 1fr
-  
+  .stepsList
+    display: grid
+    grid-template-columns: repeat(4, minmax(0, 1fr))
+    gap: 24px
+
+    @media (max-width: 900px)
+      grid-template-columns: repeat(2, minmax(0, 1fr))
+
+    @media (max-width: 600px)
+      grid-template-columns: 1fr
+
   .faqBlock
     @extend %mainBlock
+
     .caption
       @extend %caption
 
       h3
-        font-size: 1.75rem
-        font-weight: 700
-        line-height: 1.3
-        color: #19184a
+        @extend %sectionHeading
+
+  @media (max-width: 767px)
+    font-size: 14px
+
+    .headerBlock
+      .headerGroup
+        .left
+          h1
+            font-size: 32px
+
+    .offersBlock
+      .caption
+        h2
+          font-size: 26px
+
+    .stepsBlock,
+    .faqBlock
+      .caption
+        h3
+          font-size: 26px
+
+  @media (max-width: 480px)
+    .headerBlock
+      .headerGroup
+        .left
+          h1
+            font-size: 28px
+
+    .offersBlock
+      .caption
+        h2
+          font-size: 23px
+
+    .stepsBlock,
+    .faqBlock
+      .caption
+        h3
+          font-size: 23px
