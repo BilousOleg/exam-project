@@ -3,6 +3,8 @@ import { Route, Routes } from 'react-router-dom';
 import './App.css';
 import { ToastContainer } from 'react-toastify';
 import Router from './router';
+import browserHistory from './browserHistory';
+import Layout from './pages/Layout/Layout';
 import LoginPage from './pages/LoginPage/LoginPage';
 import RegistrationPage from './pages/RegistrationPage/RegistrationPage';
 import Payment from './pages/Payment/Payment';
@@ -15,12 +17,11 @@ import ContestPage from './pages/ContestPage/ContestPage';
 import UserProfile from './pages/UserProfile/UserProfile';
 import 'react-toastify/dist/ReactToastify.css';
 import ContestCreationPage from './pages/ContestCreation/ContestCreationPage';
-import CONSTANTS from './constants';
-import browserHistory from './browserHistory';
+import EventsPage from './pages/EventsPage/EventsPage';
 import ChatContainer from './components/Chat/ChatComponents/ChatContainer/ChatContainer';
-import Layout from './pages/Layout/Layout';
 import OnlyNotAuthorizedUserRoute from './components/Routes/OnlyNotAuthorizedUserRoute/OnlyNotAuthorizedUserRoute';
 import PrivateRoute from './components/Routes/PrivateRoute/PrivateRoute';
+import CONSTANTS from './constants';
 
 class App extends Component {
   render () {
@@ -80,6 +81,7 @@ class App extends Component {
               <Route path='/dashboard' element={<Dashboard />} />
               <Route path='/contest/:id' element={<ContestPage />} />
               <Route path='/account' element={<UserProfile />} />
+              <Route path='/events' element={<EventsPage />} />
             </Route>
             <Route path='*' element={<NotFound />} />
           </Route>

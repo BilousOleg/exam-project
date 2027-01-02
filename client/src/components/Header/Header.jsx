@@ -172,6 +172,9 @@ class Header extends React.Component {
                       <a href='http://www.google.com'>PRICING</a>
                     </li>
                     <li>
+                      <Link to='/events'>EVENTS</Link>
+                    </li>
+                    <li>
                       <a href='http://www.google.com'>AGENCY SERVICE</a>
                     </li>
                     <li>
